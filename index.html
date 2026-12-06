@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سوّاق مع مشاوير لمّة — سجّل واكسب بعربيتك</title>
+<meta name="description" content="انضم كسائق في مشاوير لمّة: اتفق على السعر مع الراكب، واقبض كاش في إيدك، وعمولة واضحة بس من رصيدك.">
+<meta name="theme-color" content="#0E7C6B">
+<link rel="icon" href="lamma-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#0E7C6B;--primary-dark:#0A5E51;--bg:#FBF7F0;--surface:#fff;--text:#1A1A1A;--muted:#5C5C5C;--border:#E8E2D8;--accent:#F2A93B;--alert:#D33A2C;--success:#2E7D32;--tint:#E6F3F0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;-webkit-text-size-adjust:100%}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.25rem}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* top bar */
+header{background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--primary);font-weight:800;font-size:1.35rem}
+.brand img{width:36px;height:36px;border-radius:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:0;cursor:pointer;font:inherit;font-weight:700;border-radius:12px;padding:.7rem 1.4rem;text-decoration:none;background:var(--primary);color:#fff;transition:background .2s}
+.btn:hover{background:var(--primary-dark)}
+.btn[disabled]{opacity:.65;cursor:progress}
+.btn-sm{padding:.45rem 1.1rem;font-size:.95rem}
+
+/* hero */
+.hero{background:linear-gradient(180deg,var(--tint),var(--bg));padding:2.5rem 0 3rem}
+.hero .wrap{display:grid;gap:2rem;grid-template-columns:1fr;align-items:start}
+.pill{display:inline-block;background:var(--accent);color:#3a2600;font-weight:700;font-size:.85rem;padding:.2rem .85rem;border-radius:99px;margin-bottom:1rem}
+h1{font-size:clamp(1.9rem,5.5vw,3rem);line-height:1.35;font-weight:800;color:var(--primary-dark)}
+.lead{margin-top:1rem;font-size:1.1rem;color:var(--muted);max-width:34rem}
+.ticks{list-style:none;margin-top:1.25rem;display:grid;gap:.5rem}
+.ticks li{display:flex;gap:.6rem;font-weight:600}
+.ticks li::before{content:"✓";flex:none;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--primary);color:#fff;font-size:.8rem;display:grid;place-items:center;margin-top:.2rem}
+
+/* form */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:1.5rem;box-shadow:0 8px 30px rgba(0,0,0,.06)}
+.card h2{font-size:1.3rem;color:var(--primary-dark)}
+.card .sub{color:var(--muted);font-size:.92rem;margin-bottom:1rem}
+.field{margin-bottom:.9rem}
+label{display:block;font-weight:700;font-size:.92rem;margin-bottom:.25rem}
+input{width:100%;font:inherit;padding:.7rem .9rem;border:1.5px solid var(--border);border-radius:12px;background:#fff;color:var(--text)}
+input:focus{border-color:var(--primary);outline:0;box-shadow:0 0 0 3px var(--tint)}
+input[aria-invalid=true]{border-color:var(--alert)}
+input[type=tel]{direction:ltr;text-align:right}
+.err{color:var(--alert);font-size:.85rem;min-height:1.2em}
+.hp{position:absolute;inset-inline-start:-9999px;width:1px;height:1px;overflow:hidden}
+.card .btn{width:100%;margin-top:.25rem}
+.note{margin-top:.75rem;font-size:.8rem;color:var(--muted);text-align:center}
+.msg{margin-top:.9rem;padding:.8rem 1rem;border-radius:12px;font-weight:600;display:none}
+.msg.ok{display:block;background:#E8F5E9;color:var(--success)}
+.msg.bad{display:block;background:#FDECEA;color:var(--alert)}
+
+/* sections */
+section{padding:3rem 0}
+section h2.t{font-size:clamp(1.5rem,4vw,2rem);color:var(--primary-dark);font-weight:800;margin-bottom:.4rem}
+section .s{color:var(--muted);margin-bottom:1.75rem}
+.grid{display:grid;gap:1rem;grid-template-columns:1fr}
+.tile{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.25rem}
+.tile .ic{font-size:1.8rem;line-height:1;margin-bottom:.5rem}
+.tile h3{font-size:1.1rem;margin-bottom:.25rem;color:var(--primary-dark)}
+.tile p{color:var(--muted);font-size:.95rem}
+.step .n{width:2.2rem;height:2.2rem;border-radius:50%;background:var(--primary);color:#fff;font-weight:800;display:grid;place-items:center;margin-bottom:.6rem}
+.alt{background:var(--surface);border-block:1px solid var(--border)}
+.alt .tile{background:var(--bg)}
+.docs{list-style:none;display:grid;gap:.6rem}
+.docs li{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:.8rem 1rem;font-weight:600;display:flex;gap:.7rem;align-items:center}
+.docs li span{color:var(--primary);font-weight:800}
+details{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:.9rem 1.1rem;margin-bottom:.7rem}
+summary{cursor:pointer;font-weight:700}
+details p{margin-top:.5rem;color:var(--muted)}
+.cta{background:var(--primary);color:#fff;text-align:center;border-radius:20px;padding:2.2rem 1.25rem}
+.cta h2{font-size:1.6rem;font-weight:800;margin-bottom:.4rem}
+.cta .btn{background:var(--accent);color:#3a2600;margin-top:1rem}
+.cta .btn:hover{background:#e29a2d}
+footer{padding:2rem 0 2.5rem;text-align:center;color:var(--muted);font-size:.85rem}
+
+@media(min-width:760px){
+  .hero .wrap{grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+  .grid.c3{grid-template-columns:repeat(3,1fr)}
+  .grid.c2{grid-template-columns:repeat(2,1fr)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#"><img src="lamma-logo.png" alt="" width="36" height="36"><span>لمّة</span></a>
+    <a class="btn btn-sm" href="#join">سجّل دلوقتي</a>
+  </div>
+</header>
+
+<main>
+<!-- hero + form -->
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <span class="pill">مشاوير لمّة · للسواقين</span>
+      <h1>سوق بعربيتك واكسب مع مشاوير لمّة</h1>
+      <p class="lead">مشاوير جوه المدينة وبين المدن. إنت وراكبك تتفقوا على السعر، والأجرة كاش في إيدك، ولمّة ليها عمولة بس من رصيدك.</p>
+      <ul class="ticks">
+        <li>سعر المشوار بالاتفاق مع الراكب، في حدود واضحة</li>
+        <li>الراكب بيدفعلك كاش مباشرة، لمّة مش بتلمس الأجرة</li>
+        <li>شغّال في الوقت اللي يناسبك، افتح وقفّل وقت ما تحب</li>
+      </ul>
+    </div>
+
+    <div class="card" id="join">
+      <h2>سجّل بياناتك</h2>
+      <p class="sub">دقيقة واحدة، وهنكلّمك على رقمك.</p>
+      <form id="f" novalidate autocomplete="on">
+        <div class="field">
+          <label for="name">الاسم بالكامل</label>
+          <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required>
+          <div class="err" data-for="name"></div>
+        </div>
+        <div class="field">
+          <label for="phone">رقم الموبايل</label>
+          <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01012345678" maxlength="20" required>
+          <div class="err" data-for="phone"></div>
+        </div>
+        <div class="field">
+          <label for="city">المدينة اللي هتشتغل فيها</label>
+          <input id="city" name="city" type="text" maxlength="80" required>
+          <div class="err" data-for="city"></div>
+        </div>
+        <div class="field">
+          <label for="car">نوع العربية وموديلها</label>
+          <input id="car" name="car" type="text" maxlength="80" placeholder="مثال: هيونداي فيرنا 2019" required>
+          <div class="err" data-for="car"></div>
+        </div>
+        <div class="hp" aria-hidden="true"><label>الموقع<input name="company_url" type="text" tabindex="-1" autocomplete="off"></label></div>
+        <button class="btn" type="submit" id="send">انضم كسائق</button>
+        <div class="msg" id="msg" role="status" aria-live="polite"></div>
+        <p class="note">بياناتك بنستخدمها بس عشان نتواصل معاك بخصوص التسجيل.</p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- how it works -->
+<section>
+  <div class="wrap">
+    <h2 class="t">إزاي تبدأ؟</h2>
+    <p class="s">ثلاث خطوات بسيطة.</p>
+    <div class="grid c3">
+      <div class="tile step"><div class="n">1</div><h3>سجّل بياناتك</h3><p>املا الفورم فوق باسمك ورقمك وبلدك وعربيتك.</p></div>
+      <div class="tile step"><div class="n">2</div><h3>نتواصل معاك</h3><p>فريق لمّة بيكلّمك على رقمك ويشرحلك التسجيل ويراجع مستنداتك.</p></div>
+      <div class="tile step"><div class="n">3</div><h3>افتح التطبيق وابدأ</h3><p>بعد الموافقة تظهرلك طلبات الركاب، وإنت تختار اللي يناسبك.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- benefits -->
+<section class="alt">
+  <div class="wrap">
+    <h2 class="t">ليه مشاوير لمّة؟</h2>
+    <p class="s">نظام واضح من غير مفاجآت.</p>
+    <div class="grid c2">
+      <div class="tile"><div class="ic">💬</div><h3>إنت بتتفاوض على السعر</h3><p>تقبل سعر الراكب أو تقترح سعر تاني، كله جوه حدود محددة سلفًا.</p></div>
+      <div class="tile"><div class="ic">💵</div><h3>الأجرة كاش في إيدك</h3><p>الراكب بيدفعلك مباشرة. مفيش محفظة ولا تحويلات ولا انتظار.</p></div>
+      <div class="tile"><div class="ic">🧾</div><h3>عمولة واضحة قبل ما توافق</h3><p>لمّة بتاخد عمولة بس، من رصيد مدفوع مقدمًا، وبتشوفها في التطبيق قبل ما تقدّم أي عرض. مفيش خصم من أجرتك.</p></div>
+      <div class="tile"><div class="ic">🛣️</div><h3>جوه المدينة وبين المدن</h3><p>مشاوير سريعة جوه بلدك، ورحلات مجدولة بين المدن تنزّلها بنفسك.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- requirements -->
+<section>
+  <div class="wrap two">
+    <div>
+      <h2 class="t">هتحتاج إيه؟</h2>
+      <p class="s">المستندات دي بتترفع من التطبيق بعد ما نكلّمك، ومحدش بيشوفها غير فريق المراجعة.</p>
+    </div>
+    <ul class="docs">
+      <li><span>1</span> بطاقة الرقم القومي (وش وضهر)</li>
+      <li><span>2</span> رخصة قيادة سارية</li>
+      <li><span>3</span> صورة العربية من قدام</li>
+      <li><span>4</span> سيلفي واضحة بالكاميرا</li>
+    </ul>
+  </div>
+</section>
+
+<!-- faq -->
+<section class="alt">
+  <div class="wrap">
+    <h2 class="t">أسئلة شائعة</h2>
+    <p class="s">&nbsp;</p>
+    <details><summary>المشاوير شغّالة إمتى في منطقتي؟</summary><p>لسه بنجهّز للإطلاق. سجّل دلوقتي وهنتواصل معاك لما تبدأ في بلدك.</p></details>
+    <details><summary>بكام العمولة؟</summary><p>العمولة بتظهرلك في التطبيق قبل ما تقدّم أي عرض، وبتتخصم من رصيدك لما الراكب يركب. مفيش أي خصم من الأجرة اللي بتقبضها كاش.</p></details>
+    <details><summary>إزاي بشحن رصيدي؟</summary><p>الشحن بيتم عن طريق إدارة لمّة، وهنشرحلك الطريقة لما نكلّمك.</p></details>
+    <details><summary>لازم أتفرّغ للشغل معاكم؟</summary><p>لأ. بتفتح "متاح للمشاوير" وقت ما تحب وتقفّله وقت ما تحب.</p></details>
+    <details><summary>لو كنت سواق توصيل في لمّة؟</summary><p>حساب سواق التوصيل مش بيتحوّل لسواق مشاوير. كلّمنا بعد التسجيل وهنساعدك.</p></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cta">
+      <h2>جاهز تبدأ؟</h2>
+      <p>سجّل بياناتك دلوقتي وهنكلّمك.</p>
+      <a class="btn" href="#join">سجّل كسائق</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">© <span id="yr">2026</span> لمّة. كل الحقوق محفوظة.</div></footer>
+
+<script>
+// DECISION: landing-driver-sheet, landing-sheet-wired — deployed Apps Script web-app URL (…/exec) of the sheet «mashaweer-leads». New sheet: see landing/README.md.
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbwzQA-YJeorVE0aQv5LNHEDnZqo7eiW_f_rjy-RTzsyU9A4qczFuKbgfidmUl4Xc_OF5w/exec';
+
+const f = document.getElementById('f'), msg = document.getElementById('msg'), btn = document.getElementById('send');
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+// Arabic-Indic / Persian digits → Western, so «٠١٠…» validates and lands in the sheet as 010…
+const west = s => s.replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632).replace(/[۰-۹]/g, d => d.charCodeAt(0) - 1776);
+
+const rules = {
+  name:  v => v.length >= 3 || 'اكتب اسمك بالكامل',
+  phone: v => /^01[0125]\d{8}$/.test(v) || 'اكتب رقم موبايل مصري صحيح، زي 01012345678',
+  city:  v => v.length >= 2 || 'اكتب اسم المدينة',
+  car:   v => v.length >= 2 || 'اكتب نوع العربية وموديلها'
+};
+
+function clean(data) {
+  const o = {};
+  for (const k of Object.keys(rules)) o[k] = west((data.get(k) || '').trim()).replace(/\s+/g, ' ');
+  o.phone = o.phone.replace(/[\s-]/g, '').replace(/^(\+?20|0020)(?=1)/, '0');
+  return o;
+}
+
+f.addEventListener('submit', async e => {
+  e.preventDefault();
+  msg.className = 'msg';
+  const data = new FormData(f), v = clean(data);
+  let ok = true;
+  for (const k in rules) {
+    const r = rules[k](v[k]), el = f.elements[k];
+    f.querySelector(`[data-for=${k}]`).textContent = r === true ? '' : r;
+    el.setAttribute('aria-invalid', r === true ? 'false' : 'true');
+    if (r !== true) ok = false;
+  }
+  if (!ok) { f.querySelector('[aria-invalid=true]').focus(); return; }
+
+  if (data.get('company_url')) return done();           // honeypot: pretend success, send nothing
+  if (!ENDPOINT) { return show('bad', 'الفورم لسه مش متوصّلة. كلّمنا مباشرة وهنسجّلك.'); }
+
+  btn.disabled = true; btn.textContent = 'بنبعت…';
+  try {
+    // no-cors: Apps Script answers without CORS headers, so the reply is opaque; only a network failure throws.
+    await fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ ...v, page: location.href }) });
+    done();
+  } catch (_) {
+    show('bad', 'حصلت مشكلة في الاتصال. جرّب تاني بعد شوية.');
+    btn.disabled = false; btn.textContent = 'انضم كسائق';
+  }
+});
+
+function done() {
+  f.reset();
+  btn.disabled = true; btn.textContent = 'اتبعت ✓';
+  show('ok', 'وصلتنا بياناتك. هنكلّمك على رقمك قريب، لو محدش كلّمك خلال يومين، كلّمنا.');
+}
+function show(kind, text) { msg.textContent = text; msg.className = 'msg ' + kind; }
+</script>
+</body>
+</html>
